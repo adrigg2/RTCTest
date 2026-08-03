@@ -109,6 +109,9 @@ VBLANK:
   pop hl
   inc hl
   call RenderNum
+  
+  ld hl, $0000
+  ld [hl], $00
   ret
   
 RenderNum:
