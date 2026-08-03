@@ -6,6 +6,7 @@ DEF CARRY EQU TILEMAP0 + 4 * 32 + 3
 DEF HALT_F EQU TILEMAP0 + 6 * 32 + 3
 
 SECTION "VBLANK Interrupt", ROM0[$40]
+  call HANDLE_INPUT
   call VBLANK
   reti
 
@@ -14,7 +15,7 @@ SECTION "Header", ROM0[$100]
   jp EntryPoint
 
   ds $147 - @, 0 ; Make room for the header
-  db $0F
+  db $0F         ; Cartridge is MBC3 + TIMER + BATTERY
   ds $150 - @, 0
 
 EntryPoint:
@@ -179,6 +180,73 @@ RenderNum:
   ld [hli], a
   ld a, c
   ld [hli], a
+  ret
+  
+HANDLE_INPUT:
+  ld hl, rJOYP
+  ld [hl], JOYP_GET_BUTTONS
+  ld a, [hl]
+  bit 3, a
+  jr z, .handleStart
+  bit 0, a
+  jr z, .handleA
+  ret
+
+.handleStart
+  ld hl, $6000
+  ld [hl], 0
+  ld [hl], 1
+  ld hl, $0000
+  ld [hl], $0A
+  ld hl, $4000
+  ld [hl], $0C
+  ld hl, $A000
+  bit 6, [hl]
+  jr nz, :+
+  set 6, [hl]
+  jr :++
+:
+  res 6, [hl]
+:
+  ld hl, $0000
+  ld [hl], $00
+  ret
+ 
+.handleA
+  ld hl, $6000
+  ld [hl], 0
+  ld [hl], 1
+  ld hl, $0000
+  ld [hl], $0A
+  ld hl, $4000
+  ld [hl], $0C
+  ld hl, $A000
+  set 6, [hl]
+  
+  ld hl, $4000
+  ld [hl], $08
+  ld hl, $A000
+  ld [hl], 0
+  
+  ld hl, $4000
+  ld [hl], $09
+  ld hl, $A000
+  ld [hl], 0
+  
+  ld hl, $4000
+  ld [hl], $0A
+  ld hl, $A000
+  ld [hl], 0
+  
+  ld hl, $4000
+  ld [hl], $0B
+  ld hl, $A000
+  ld [hl], 0
+  
+  ld hl, $4000
+  ld [hl], $0C
+  ld hl, $A000
+  ld [hl], 0
   ret
 
 SECTION "Tile data", ROM0
