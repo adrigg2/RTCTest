@@ -77,10 +77,14 @@ VBLANK:
   ld hl, $4000
   ld [hl], $0B
   ld hl, $A000
+  ld a, 1
+  ld d, a
   ld a, [hl]
   ld hl, TILEMAP0
   call RenderNum
   
+  ld a, 0
+  ld d, a
   push hl
   ld hl, $4000
   ld [hl], $0A
@@ -109,6 +113,11 @@ VBLANK:
   
 RenderNum:
   ld b, 0
+  ld e, a
+  ld a, d
+  cp 1
+  ld a, e
+  jr nz, .tens
 .hundreds
   cp 100
   jr c, .endloopH
@@ -154,7 +163,7 @@ Tiles:
 SECTION "Tilemap", ROM0
 
 Tilemap:
-  db $00, $00, $00, $0a, $00, $00, $00, $0a, $00, $00, $00, $0a, $00, $00, $00, $ff, $ff, $ff, $ff, $ff,  255,255,255,255,255,255,255,255,255,255,255,255
+  db $00, $00, $00, $0a, $00, $00, $0a, $00, $00, $0a, $00, $00, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff,  255,255,255,255,255,255,255,255,255,255,255,255
   db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff,  255,255,255,255,255,255,255,255,255,255,255,255
   db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff,  255,255,255,255,255,255,255,255,255,255,255,255
   db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff,  255,255,255,255,255,255,255,255,255,255,255,255
