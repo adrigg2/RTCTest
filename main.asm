@@ -248,6 +248,43 @@ HANDLE_INPUT:
   ld hl, $A000
   ld [hl], 0
   ret
+  
+ .handleB
+  ld hl, $6000
+  ld [hl], 0
+  ld [hl], 1
+  ld hl, $0000
+  ld [hl], $0A
+  ld hl, $4000
+  ld [hl], $0C
+  ld hl, $A000
+  set 6, [hl]
+  
+  ld hl, $4000
+  ld [hl], $08
+  ld hl, $A000
+  ld [hl], 59
+  
+  ld hl, $4000
+  ld [hl], $09
+  ld hl, $A000
+  ld [hl], 59
+  
+  ld hl, $4000
+  ld [hl], $0A
+  ld hl, $A000
+  ld [hl], 23
+  
+  ld hl, $4000
+  ld [hl], $0B
+  ld hl, $A000
+  ld [hl], 255
+  
+  ld hl, $4000
+  ld [hl], $0C
+  ld hl, $A000
+  res 6, [hl]
+  ret
 
 SECTION "Tile data", ROM0
 
