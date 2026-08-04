@@ -53,6 +53,9 @@ EntryPoint:
   ld a, %11_10_01_00
   ldh [rBGP], a
   
+  ld hl, $c000
+  ld [hl], 0
+  
   ei
   ld a, IE_VBLANK
   ldh [rIE], a
@@ -183,6 +186,13 @@ RenderNum:
   ret
   
 HANDLE_INPUT:
+  ld hl, $c000
+  ld a, [hl]
+  inc [hl]
+  cp 3
+  ret nz
+  ld [hl], 0
+
   ld hl, rJOYP
   ld [hl], JOYP_GET_BUTTONS
   ld a, [hl]
@@ -190,6 +200,8 @@ HANDLE_INPUT:
   jr z, .handleStart
   bit 0, a
   jr z, .handleA
+  bit 1, a
+  jr z, .handleB
   ret
 
 .handleStart
